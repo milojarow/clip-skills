@@ -1,0 +1,34 @@
+{
+  "name": "clip-skills",
+  "description": "Operating manual for Clip (payclip.com) — Mexico's card-payment platform — via its REST API: authentication, Transactions, Deposits, Refunds, Checkout links, Transparent Checkout (card tokens + payments), PinPad, webhooks, and the sandbox.",
+  "owner": {
+    "name": "milojarow",
+    "url": "https://github.com/milojarow"
+  },
+  "plugins": [
+    {
+      "name": "clip-skills",
+      "source": "./",
+      "description": "Operating manual for Clip (payclip.com) — Mexico's card-payment platform — via its REST API: authentication, Transactions, Deposits, Refunds, Checkout links, Transparent Checkout (card tokens + payments), PinPad, webhooks, and the sandbox.",
+      "version": "0.1.0",
+      "author": {
+        "name": "milojarow",
+        "url": "https://github.com/milojarow"
+      },
+      "category": "productivity",
+      "keywords": [
+        "clip",
+        "payclip",
+        "payments",
+        "mexico",
+        "rest-api",
+        "card-payments",
+        "checkout",
+        "pinpad"
+      ],
+      "homepage": "https://github.com/milojarow/clip-skills",
+      "repository": "https://github.com/milojarow/clip-skills",
+      "license": "MIT"
+    }
+  ]
+}

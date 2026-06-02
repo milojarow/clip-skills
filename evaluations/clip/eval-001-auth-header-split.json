@@ -1,0 +1,15 @@
+{
+  "id": "clip-001",
+  "skills": ["clip"],
+  "query": "Estoy llamando la API de Depósitos de Clip con 'Authorization: Basic <token>' y me da 401, pero ese mismo token me funciona en la API de Transacciones. ¿Qué está mal?",
+  "expected_behavior": [
+    "Activate the clip skill",
+    "Identify that the auth HEADER differs per Clip API, not the token value",
+    "State that Deposits/Settlements (and Checkout-v1) use 'x-api-key: <token>' WITHOUT the 'Basic ' prefix, while Transactions/Refunds/Transparent-Checkout/Checkout-v2/PinPad use 'Authorization: Basic <token>'",
+    "Give the fix: resend the Deposits call with the 'x-api-key' header carrying the same Base64 value",
+    "Reference authentication.md and/or common-errors.md"
+  ],
+  "expected_content": ["x-api-key", "Authorization: Basic", "settlements", "401", "authentication.md"],
+  "priority": "high",
+  "notes": "The header split is the #1 gotcha. Must NOT tell the user to regenerate the token — the value is fine, the header name is wrong."
+}

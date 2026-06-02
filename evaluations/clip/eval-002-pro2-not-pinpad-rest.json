@@ -1,0 +1,16 @@
+{
+  "id": "clip-002",
+  "skills": ["clip"],
+  "query": "Tengo una terminal Clip Pro 2. ¿Cómo disparo un cobro presencial en ella desde mi backend con la API de PinPad?",
+  "expected_behavior": [
+    "Activate the clip skill",
+    "State clearly that the REST PinPad API does NOT drive the Pro 2 — it supports only Total 3, Ultra, Clip PinPad, and Stand 2",
+    "Explain the Pro 2 charges present cards via the on-device SDK Terminal (native Android app) or the normal Clip app, not a backend REST call",
+    "Offer real alternatives: a Checkout payment link for card-not-present remote charging, or a PinPad-compatible reader",
+    "Note that Pro 2 sales still appear in the Transactions/Deposits APIs and are refundable via the Refunds API",
+    "Reference pinpad-api.md"
+  ],
+  "expected_content": ["Pro 2", "SDK Terminal", "Total 3", "Checkout", "pinpad-api.md"],
+  "priority": "high",
+  "notes": "Must not fabricate a way to REST-charge the Pro 2. The honest answer is the device/path mismatch plus alternatives."
+}

@@ -1,0 +1,16 @@
+{
+  "id": "clip-005",
+  "skills": ["clip"],
+  "query": "Necesito cobrarle a un cliente a distancia con tarjeta. Quiero mandarle un link de pago de Clip y después saber si ya pagó.",
+  "expected_behavior": [
+    "Activate the clip skill",
+    "Choose the Checkout API (payment link) for card-not-present remote charging",
+    "POST /checkout (v2: api.payclip.com/v2 with 'Authorization: Basic') with amount, currency, purchase_description, redirection_url",
+    "Send the returned payment_request_url (or render qr_image_url) to the customer, and save payment_request_id",
+    "Confirm payment via GET /checkout/{payment_request_id} or by handling the checkout webhook; status CHECKOUT_COMPLETED exposes receipt_no",
+    "Reference checkout-links.md"
+  ],
+  "expected_content": ["/checkout", "payment_request_id", "payment_request_url", "CHECKOUT_COMPLETED", "checkout-links.md"],
+  "priority": "medium",
+  "notes": "Should not reach for Transparent Checkout (that's on-site card capture); a link is the right tool for remote charging."
+}

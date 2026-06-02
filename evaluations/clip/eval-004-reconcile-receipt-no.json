@@ -1,0 +1,16 @@
+{
+  "id": "clip-004",
+  "skills": ["clip"],
+  "query": "Me llegó un webhook de Clip avisando de una venta. ¿Cómo confirmo el resultado real y lo concilio contra mis registros?",
+  "expected_behavior": [
+    "Activate the clip skill",
+    "Recognize that most Clip webhooks (payments-api, checkout-api, pinpad-payments-api) are thin pings with just {id, origin, event_type} and carry no signature",
+    "Instruct to GET the resource by that id for the authoritative state, not trust the ping body for money decisions",
+    "Identify receipt_no as the universal reconciliation key, correlating Checkout by payment_request_id and POS/Postback by payment_request_code",
+    "Cross-check against the Transactions API (GET /payments/receipt-no/{receipt_no}) and the deposit report",
+    "Reference webhooks.md and transactions-api.md"
+  ],
+  "expected_content": ["receipt_no", "payment_request_id", "payment_request_code", "webhooks.md", "transactions-api.md"],
+  "priority": "medium",
+  "notes": "Should distinguish the four webhook flavors and the GET-after-ping pattern."
+}

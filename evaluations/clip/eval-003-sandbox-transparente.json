@@ -1,0 +1,15 @@
+{
+  "id": "clip-003",
+  "skills": ["clip"],
+  "query": "Antes de salir a producción quiero probar un cobro con tarjeta de Clip sin usar dinero real. ¿Cómo lo pruebo?",
+  "expected_behavior": [
+    "Activate the clip skill",
+    "State that the sandbox covers ONLY Transparent Checkout (card_tokens -> payments); PinPad, Transactions, Deposits, Refunds and Checkout links have no test environment",
+    "Explain that a test credential's API key is prefixed 'test_' and the API auto-routes to sandbox — there is no separate base URL",
+    "Show the flow: POST /card_tokens then POST /payments using a test card (e.g. 377770358335399 -> Paid), any CVV, any future expiry",
+    "Reference sandbox-testing.md"
+  ],
+  "expected_content": ["test_", "card_tokens", "Transparent Checkout", "377770358335399", "sandbox-testing.md"],
+  "priority": "high",
+  "notes": "Must not claim PinPad/Transactions/Deposits have a sandbox. The test_ prefix mechanism is key."
+}
