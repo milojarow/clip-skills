@@ -78,6 +78,17 @@ Send `payment_request_url` to the customer (or render `qr_image_url`). Save `pay
 
 `status` lifecycle: **CHECKOUT_CREATED → CHECKOUT_PENDING → CHECKOUT_COMPLETED** (or `CHECKOUT_CANCELLED` after 5 failed attempts, `CHECKOUT_EXPIRED` past `expires_at`). When `COMPLETED`, the response includes `receipt_no` (your reconciliation key — see [transactions-api.md](transactions-api.md)).
 
+## Return URL — Clip appends nothing; embed your own ref
+
+On success Clip redirects the customer to your `redirection_url.success` **exactly as you set it**. It does **not** append the `payment_request_id` or `receipt_no`. The docs' own examples embed a *merchant* id in the URL (e.g. `…/success?external_reference=OID123456789`), so if you need to know which order came back, **you** put your own id there at create time. You can't put the `payment_request_id` in it — you only get that in the create *response*, after the success URL has already been sent.
+
+Consequence: a return / "thank-you" page **can't confirm a payment by reading the URL alone**. Confirm via one of:
+- the **webhook** (`webhook_url` on the create call) — reconcile server-side (see [webhooks.md](webhooks.md));
+- your own store mapping `your_ref → payment_request_id`, then `GET /v2/checkout/{id}`;
+- the **email receipt** Clip sends the payer (carries the receipt number).
+
+*Verified in production (2026-06-02): a completed payment auto-redirected to the bare `success` URL with no query string.*
+
 ## Other payment methods on a link
 - **Cash (v1):** `override_settings.payment_method` includes `"CASH"` → the link shows a barcode/cash-pay option.
 - **Bank transfer (SPEI):** add `bank_transfer` to `payment_method_types`.

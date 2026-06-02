@@ -62,6 +62,7 @@ Same Base64 value, different header. Wrong header → `401`. Test credentials ar
 - PinPad `GET /payment` takes a **query param `pinpadRequestId`** (camelCase), not a path segment.
 - There are **two** `GET /payments` (Transactions on `api-gw`, Transparent-Checkout payment on `api.payclip.com`) — different gateways, different response shapes.
 - Checkout `403` if your site is hosted outside MX/US.
+- Checkout's success redirect carries **no** payment id — Clip returns to the bare `success` URL. Confirm via the webhook or the email receipt, not the return URL.
 
 ## What this skill does NOT contain
 
