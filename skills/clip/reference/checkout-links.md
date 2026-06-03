@@ -87,7 +87,7 @@ Consequence: a return / "thank-you" page **can't confirm a payment by reading th
 - your own store mapping `your_ref → payment_request_id`, then `GET /v2/checkout/{id}`;
 - the **email receipt** Clip sends the payer (carries the receipt number).
 
-*Verified in production (2026-06-02): a completed payment auto-redirected to the bare `success` URL with no query string.*
+*Validated against production: a completed payment auto-redirects to the bare `success` URL with no query string.*
 
 ## Embedded checkout — pay on your own page (secure, no key exposed)
 
@@ -100,7 +100,11 @@ To let the customer pay **without leaving your site** while keeping `key`+`secre
         payment_request_id="<PAYMENT_REQUEST_ID>"></script>
 ```
 
-⚠️ **Gotcha (cost a debugging session):** `checkout.js` binds its init to **`DOMContentLoaded`**. The `<script>` MUST be in the **initial HTML** so it registers the listener before that event fires. **Do NOT inject it from a `useEffect` / after page load** — `DOMContentLoaded` has already fired, the init never runs, and the button does nothing. In Next.js/React, render the `<script>` server-side (it lands in the SSR HTML); `type="module"` is deferred, so it executes before `DOMContentLoaded`. *Verified in production 2026-06-02.*
+⚠️ **Gotcha (silent dead button):** `checkout.js` registers its click handler on the page's **`DOMContentLoaded`** event. So **both** the `<script>` **and** the `clipCheckoutButton` `<button>` MUST be present in the **initial, server-rendered HTML** — they have to exist before that event fires. If you inject either of them late (from a React `useEffect`, or any client-side code that runs after mount), `DOMContentLoaded` has already fired: the plugin never binds the button and you get a **dead button — no click handler, no console error, no clue**. This is the classic trap in an SPA / Next.js App Router page where the instinct is to append third-party scripts on the client.
+
+**The fix:** emit the `<script>` + `<button>` from the **server** (a server component in the App Router) so they land in the first HTML payload. `type="module"` is deferred and runs after parse but before `DOMContentLoaded`, so the listener registers in time. Note **`next/script` with `strategy="afterInteractive"` is also too late** — it runs post-`DOMContentLoaded` for the same reason; the markup has to be in the SSR output, not script-injected.
+
+**No sandbox to dry-run this:** Checkout links have **no sandbox** (only Transparent Checkout does — see [sandbox-testing.md](sandbox-testing.md)). The embedded `DOMContentLoaded` wiring can only be exercised against **production** — you hit it live or not at all.
 
 This is the **secure on-site option** — vs the Transparent Checkout **SDK**, which renders an inline card form but **exposes the API key** (see [checkout-transparente.md](checkout-transparente.md)). Trade-off: embedded is Clip's overlay/modal, not an inline element you place in your own layout.
 
