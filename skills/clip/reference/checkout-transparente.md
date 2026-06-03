@@ -6,6 +6,8 @@ Keep the customer on your site the whole time. Two steps: **tokenize the card** 
 
 This is also the **only** product with a sandbox — see [sandbox-testing.md](sandbox-testing.md).
 
+> **🔑 SECURITY — the SDK exposes a full-access key.** The SDK authenticates with your **API key in the browser**, and that key is **not** a tokenize-only publishable key like Stripe's. Verified by probing: the API key alone (via `Authorization: Bearer <key>`) can **charge, read your transactions (customer PII), and reach the refunds endpoint** — the `secret` adds no protection (the key alone already does everything via `Bearer`). Putting it in client JS on a **public site is dangerous**. For on-site payments without exposing the key, use the **embedded Checkout** instead (link created server-side; only the `payment_request_id` reaches the browser — see [checkout-links.md](checkout-links.md)). Reserve the SDK for a non-public/internal page, or when you knowingly accept the exposure.
+
 ## 1. Tokenize the card
 
 `POST https://api-secure.payclip.com/card_tokens` · `Authorization: Basic <token>`

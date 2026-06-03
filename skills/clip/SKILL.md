@@ -63,6 +63,9 @@ Same Base64 value, different header. Wrong header → `401`. Test credentials ar
 - There are **two** `GET /payments` (Transactions on `api-gw`, Transparent-Checkout payment on `api.payclip.com`) — different gateways, different response shapes.
 - Checkout `403` if your site is hosted outside MX/US.
 - Checkout's success redirect carries **no** payment id — Clip returns to the bare `success` URL. Confirm via the webhook or the email receipt, not the return URL.
+- The Clip **API key is a full-access credential** — via `Authorization: Bearer <key>` it charges, reads transaction PII, and reaches refunds (the `secret` adds nothing). So the Transparent-Checkout **SDK exposes a dangerous key** in the browser; for secure on-site payments use the **embedded Checkout** (only the `payment_request_id` reaches the client).
+- Clip's **embedded checkout.js binds on `DOMContentLoaded`** → render its `<script>` in the **initial HTML**, never inject it from a `useEffect` / after load (else the init never runs and the button does nothing).
+- Clip **does have recurring payments / subscriptions** — but as a **dashboard product** ("Pagos Recurrentes"), not in the public REST API docs. Create plans in the dashboard, embed the subscription links.
 
 ## What this skill does NOT contain
 

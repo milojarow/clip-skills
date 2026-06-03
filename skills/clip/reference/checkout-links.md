@@ -89,6 +89,27 @@ Consequence: a return / "thank-you" page **can't confirm a payment by reading th
 
 *Verified in production (2026-06-02): a completed payment auto-redirected to the bare `success` URL with no query string.*
 
+## Embedded checkout — pay on your own page (secure, no key exposed)
+
+To let the customer pay **without leaving your site** while keeping `key`+`secret` server-side: create the link server-side (above), then load Clip's embedded SDK with the `payment_request_id`. Clip opens its checkout as an **overlay on your page** (no redirect). The browser only ever receives the `payment_request_id` (a single-payment token) — **never the API key**.
+
+```html
+<button class="clipCheckoutButton">Pagar</button>
+<script id="checkoutClipPlugin" type="module"
+        src="https://sdk.clip.mx/js/v1/checkout.js"
+        payment_request_id="<PAYMENT_REQUEST_ID>"></script>
+```
+
+⚠️ **Gotcha (cost a debugging session):** `checkout.js` binds its init to **`DOMContentLoaded`**. The `<script>` MUST be in the **initial HTML** so it registers the listener before that event fires. **Do NOT inject it from a `useEffect` / after page load** — `DOMContentLoaded` has already fired, the init never runs, and the button does nothing. In Next.js/React, render the `<script>` server-side (it lands in the SSR HTML); `type="module"` is deferred, so it executes before `DOMContentLoaded`. *Verified in production 2026-06-02.*
+
+This is the **secure on-site option** — vs the Transparent Checkout **SDK**, which renders an inline card form but **exposes the API key** (see [checkout-transparente.md](checkout-transparente.md)). Trade-off: embedded is Clip's overlay/modal, not an inline element you place in your own layout.
+
+## Recurring payments / subscriptions
+
+Clip **does** support recurring billing — "**Pagos Recurrentes**" in the dashboard: create a **plan** (price + frequency weekly/biweekly/monthly + duration); subscribers sign up through a **subscription payment link** (card, or cash at convenience stores), pay the first charge, and every charge after is automatic. Dashboard tabs: Planes / Suscriptores / Pagos.
+
+⚠️ This is **not in the public REST API docs** (developer.clip.mx) — it looks **dashboard-managed**: create the plans in the dashboard, then embed each plan's subscription link on your site (e.g. one link per pricing tier). Whether plans/subscribers can be created **programmatically via an API is unconfirmed** — the public docs don't cover it. Don't assume one exists without checking the dashboard's developer panel or asking Clip.
+
 ## Other payment methods on a link
 - **Cash (v1):** `override_settings.payment_method` includes `"CASH"` → the link shows a barcode/cash-pay option.
 - **Bank transfer (SPEI):** add `bank_transfer` to `payment_method_types`.

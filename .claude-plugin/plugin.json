@@ -1,6 +1,6 @@
 {
   "name": "clip-skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Operating manual for Clip (payclip.com) — Mexico's card-payment platform — via its REST API: authentication, Transactions, Deposits, Refunds, Checkout links, Transparent Checkout (card tokens + payments), PinPad, webhooks, and the sandbox.",
   "author": {
     "name": "milojarow",
