@@ -66,7 +66,7 @@ Response (`200`):
 
 ## Errors
 - `400` — required fields missing.
-- `403` — unauthorized.
+- `403` — Forbidden (Clip's docs label it "unauthorized"; don't confuse it with the wrong-header `401` story).
 - `404` — payment doesn't exist or isn't eligible for refund (e.g. not Approved). Refund-lookup 404 → `{ "message":"Not found", "code_message":"AI4040", "detail":"Refund ID does not exist" }`.
 - `409` — conflict with refund validation rules, e.g. `{ "error_code":"AI1801", "message":"Conflict", "detail":["The refund amount is greater than the original"] }`.
 - `500` — internal.

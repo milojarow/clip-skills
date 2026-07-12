@@ -29,7 +29,7 @@ clip-skills/
 ## The skill
 
 ### clip
-Clip payments REST API operating manual. Covers authentication (Base64 token; `Authorization: Basic` for Transactions/Refunds/Transparent-Checkout/PinPad vs `x-api-key` for Deposits/Checkout-v1), the back-office reporting APIs (Transactions, Deposits/Settlements, Refunds), online payments (Checkout payment links + Transparent Checkout: `card_tokens` → `payments`), the PinPad present-card API (`api.payclip.io/f2f/pinpad/v1`) and its reader-compatibility caveat, the three webhook payloads (PinPad / Postback-POS / Checkout), reconciliation keys, and the sandbox (Transparent-Checkout only).
+Clip payments REST API operating manual. Covers authentication (Base64 token; `Authorization: Basic` for Transactions/Refunds/Transparent-Checkout/PinPad vs `x-api-key` for Deposits/Checkout-v1), the back-office reporting APIs (Transactions, Deposits/Settlements, Refunds), online payments (Checkout payment links + Transparent Checkout: `card_tokens` → `payments`), the PinPad present-card API (`api.payclip.io/f2f/pinpad/v1`) and its reader-compatibility caveat, the five webhook payloads (three thin pings: Transparent Checkout / Checkout-v2 / PinPad; two data-carrying: Checkout-v1 / Postback-POS), reconciliation keys, and the sandbox (Transparent-Checkout only).
 
 ## Skill Activation
 

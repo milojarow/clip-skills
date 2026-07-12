@@ -12,5 +12,5 @@
   ],
   "expected_content": ["receipt_no", "payment_request_id", "payment_request_code", "webhooks.md", "transactions-api.md"],
   "priority": "medium",
-  "notes": "Should distinguish the four webhook flavors and the GET-after-ping pattern."
+  "notes": "Should distinguish the five webhook flavors and the GET-after-ping pattern."
 }

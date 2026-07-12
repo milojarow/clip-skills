@@ -11,7 +11,7 @@ A Claude Code skill (operating manual) for driving Clip's REST API: authenticati
 - Clip's auth header is **not uniform**: some APIs want `Authorization: Basic <b64>`, others `x-api-key: <b64>` — same Base64 token, different header. Mixing them up returns 401.
 - **The reader model matters.** The REST PinPad API (backend triggers a charge on a physical reader) supports only **Total 3 / Ultra / Clip PinPad / Stand 2**. The **Pro 2 / Total 2** charge through the on-device **Android SDK**, not a backend REST call — so "charge my Pro 2 from a script" is not what the REST API does.
 - The **sandbox only covers Transparent Checkout** — Transactions, Deposits, Refunds and PinPad have no test environment.
-- Reconciliation hinges on `receipt_no` / `payment_request_id` / `payment_request_code` matched across **three different webhook payloads** (PinPad, Postback/POS, Checkout).
+- Reconciliation hinges on `receipt_no` / `payment_request_id` / `payment_request_code` matched across **five different webhook payloads** — three thin pings (Transparent Checkout, Checkout-v2, PinPad) plus two that carry data (Checkout-v1, Postback/POS).
 
 ## The skill
 

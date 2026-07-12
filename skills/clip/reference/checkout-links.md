@@ -115,8 +115,8 @@ Clip **does** support recurring billing — "**Pagos Recurrentes**" in the dashb
 ⚠️ This is **not in the public REST API docs** (developer.clip.mx) — it looks **dashboard-managed**: create the plans in the dashboard, then embed each plan's subscription link on your site (e.g. one link per pricing tier). Whether plans/subscribers can be created **programmatically via an API is unconfirmed** — the public docs don't cover it. Don't assume one exists without checking the dashboard's developer panel or asking Clip.
 
 ## Other payment methods on a link
-- **Cash (v1):** `override_settings.payment_method` includes `"CASH"` → the link shows a barcode/cash-pay option.
-- **Bank transfer (SPEI):** add `bank_transfer` to `payment_method_types`.
+- **Cash (v1, verified path):** `override_settings.payment_method` includes `"CASH"` → the link shows a barcode/cash-pay option.
+- **Cash / bank transfer on v2 (docs disagree, unverified by probe):** Clip's docs both enumerate v2 `payment_method_types` as `["debit","credit","cash"]` and elsewhere instruct adding `"bank_transfer"` to that same field — the two pages don't match. If a v2 link must carry cash/SPEI, test it; v1 cash is the confirmed route.
 - **USD:** `currency: "USD"` + `custom_payment_options.international_enabled: true`.
 
 ## Errors

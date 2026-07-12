@@ -98,5 +98,7 @@ Response (`200`):
 ## Errors
 `400` Bad request (range > 90 days) · `401` Unauthorized (often the wrong header — must be `x-api-key`) · `403` Forbidden · `500` Internal.
 
+⚠️ **A `500 {"message":null}` is not an auth problem.** Observed (2026-07) on every range probed against an account with zero card sales in the window, with the correct `x-api-key` + `Accept` (`Authorization` on the same call correctly returns `401`). Cause unconfirmed — plausibly "no settlements in range" surfacing as a 500 instead of an empty list. Before debugging your request, check whether the account actually had sales in the period ([transactions-api.md](transactions-api.md)).
+
 ## Reconciliation
 Each `payments[].receipt_no` here ties back to the [Transactions API](transactions-api.md) and the webhooks. `gross_amount = disbursed_net_amount + total_fee + total_tax + total_retention` per report.

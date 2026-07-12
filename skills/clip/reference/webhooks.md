@@ -1,6 +1,6 @@
-# Webhooks — four flavors, and reconciliation
+# Webhooks — five flavors, and reconciliation
 
-Clip pushes asynchronous payment results to a URL you control. There are **four different webhook payload shapes** depending on which product fired it. Three are thin "ping" notifications (you then GET the resource); one (Checkout v1) is rich.
+Clip pushes asynchronous payment results to a URL you control. There are **five different webhook payload shapes** depending on which product fired it. Three are thin "ping" notifications (you then GET the resource); two carry data directly (Checkout v1 rich, Postback/POS).
 
 Set the webhook URL either per request (the `webhook_url` field on create) or globally in the **Panel de Desarrollador → Postback Webhook** section.
 
@@ -23,7 +23,7 @@ Thin ping for the present-card PinPad API.
 ```json
 { "id": "pinpad-51bf57ad-a186-4ac4-8a88-22133s8829", "origin": "pinpad-payments-api", "event_type": "PINPAD_INTENT_STATUS_CHANGED" }
 ```
-→ Then `GET https://api.payclip.io/f2f/pinpad/v1/payment/{pinpad_request_id}`. See [pinpad-api.md](pinpad-api.md).
+→ Then `GET https://api.payclip.io/f2f/pinpad/v1/payment?pinpadRequestId={id}` — ⚠️ query param, camelCase (a path segment returns `404 PAYMENT_NOT_FOUND`). See [pinpad-api.md](pinpad-api.md).
 
 ## 4. Checkout-links v1 webhook — RICH payload
 Payment links created with **v1** (`api-gw.payclip.com`) get the full object directly (no follow-up GET needed):

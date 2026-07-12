@@ -50,7 +50,8 @@ There is **no separate sandbox base URL**. The API detects the environment from 
 
 | API | Base URL |
 |---|---|
-| Transparent Checkout payments, payment_methods, refunds | `https://api.payclip.com` |
+| Transparent Checkout (payments, payment_methods, installments) | `https://api.payclip.com` |
+| Refunds (account-wide, any reader's sale) | `https://api.payclip.com` |
 | Card Token | `https://api-secure.payclip.com` |
 | Checkout links **v2** | `https://api.payclip.com/v2` |
 | Checkout links **v1**, Transactions, Deposits | `https://api-gw.payclip.com` |
